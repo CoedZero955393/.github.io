@@ -121,10 +121,7 @@
         type="button"
         class="rounded-xl border border-academic-border bg-white px-3.5 py-2 text-xs font-medium text-academic-text shadow-sm transition hover:border-academic-primary/50 hover:bg-academic-primaryLight/40 sm:text-sm"
       >
-        統計後台與匯出
-      </button>
-    </div>
-
+       
     <!-- 頂部進度條 -->
     <div class="h-1.5 w-full bg-academic-soft">
       <div
@@ -304,44 +301,9 @@
               id="quickCsvBtn"
               type="button"
               class="rounded-xl border border-academic-accent/40 bg-academic-accentLight px-4 py-2.5 text-xs font-semibold text-academic-accent transition hover:bg-academic-accent hover:text-white sm:text-sm"
-            >
-              匯出 CSV
-            </button>
-            <button
-              id="goStatsBtn"
-              type="button"
-              class="rounded-xl bg-academic-primary px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-academic-primaryHover sm:text-sm"
-            >
-              前往統計後台與匯出 →
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
+           ic-primaryHover sm:text-sm"
 
-    <!-- ==================== 視圖二：統計後台與匯出 ==================== -->
-    <section id="statsView" class="hidden w-full">
-      <div class="rounded-3xl border border-academic-border bg-white p-6 shadow-[0_10px_35px_-12px_rgba(30,41,59,0.08)] sm:p-8">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-academic-border pb-4">
-          <div>
-            <span class="rounded-full bg-academic-primaryLight px-3 py-1 text-xs font-semibold text-academic-primary">
-              統計課資料管理
-            </span>
-            <h2 class="mt-2 text-xl font-bold text-academic-text sm:text-2xl">
-              統計後台與資料匯出
-            </h2>
-          </div>
-
-          <button
-            id="backToSurveyBtn"
-            type="button"
-            class="rounded-xl border border-academic-border bg-white px-4 py-2 text-xs font-medium text-slate-600 transition hover:bg-academic-soft sm:text-sm"
-          >
-            ← 返回問卷畫面
-          </button>
-        </div>
-
-        <p class="mt-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
+       <p class="mt-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
           此處彙整本瀏覽器累積的所有作答樣本（包含第 1～15 題編碼數值與構面平均分）。匯出的 CSV 檔案已包含 UTF-8 BOM，可直接使用 Excel、SPSS、R 或 jamovi 開啟進行統計分析。
         </p>
 
@@ -875,7 +837,7 @@
       const isStats = target === 'stats';
       els.surveyView.classList.toggle('hidden', isStats);
       els.statsView.classList.toggle('hidden', !isStats);
-      els.viewSwitchBtn.textContent = isStats ? '返回問卷畫面' : '統計後台與匯出';
+      els.viewSwitchBtn.textContent = isStats ? '返回問卷畫面' : 
       if (isStats) renderStats();
     }
 
