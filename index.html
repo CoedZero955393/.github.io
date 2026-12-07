@@ -4,1188 +4,1161 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>心理健康素養與求助態度問卷</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    // 配置 Tailwind 現代學術風格色票（米白底、霧藍主色、深灰文字）
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            academic: {
+              bg: '#F7F8FA',
+              card: '#FFFFFF',
+              soft: '#EEF2F6',
+              border: '#E2E8F0',
+              text: '#1E293B',
+              muted: '#64748B',
+              primary: '#4A6FA5',      // 柔和霧藍
+              primaryHover: '#3B5C8C',
+              primaryLight: '#EBF1F8',
+              accent: '#5B8A72',       // 溫和鼠尾草綠
+              accentLight: '#ECF4F0',
+            },
+          },
+        },
+      },
+    };
+  </script>
   <style>
-    :root {
-      --bg-canvas: #f5f7f9;
-      --bg-surface: #ffffff;
-      --bg-subtle: #eef2f6;
-      --bg-hover: #f8fafc;
-      --text-primary: #17202a;
-      --text-secondary: #4a5568;
-      --text-muted: #718096;
-      --accent: #2c5e7a;
-      --accent-soft: #e6f0f5;
-      --accent-strong: #1e4358;
-      --success: #2b7a5b;
-      --border: #dce3ea;
-      --border-strong: #c5d0dc;
-      --shadow-sm: 0 2px 8px rgba(23, 32, 42, 0.04);
-      --shadow-md: 0 12px 32px rgba(23, 32, 42, 0.07);
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
     html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-      background: radial-gradient(circle at top, #f9fbfc 0%, var(--bg-canvas) 68%);
-      color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .app-shell {
+      background-color: #F7F8FA;
+      color: #1E293B;
+      font-family: "Noto Sans TC", "Inter", sans-serif;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      overflow-x: hidden;
     }
 
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+    /* 細膩背景光暈，營造安心、專業的學術閱讀氛圍 */
+    .soft-backdrop {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(74, 111, 165, 0.07) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(91, 138, 114, 0.06) 0%, transparent 45%);
     }
 
-    .topbar-inner {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 600;
-      font-size: 0.98rem;
-      color: var(--text-primary);
-    }
-
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
-      font-size: 0.85rem;
-      font-weight: 700;
-      border: 1px solid rgba(44, 94, 122, 0.16);
-    }
-
-    .brand-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-weight: 400;
-    }
-
-    .btn {
-      appearance: none;
-      border: 1px solid transparent;
-      border-radius: var(--radius-sm);
-      padding: 10px 18px;
-      font-size: 0.94rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: transform 0.16s var(--ease-out), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      font-family: inherit;
-    }
-
-    .btn:active:not(:disabled) {
-      transform: scale(0.985);
-    }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(44, 94, 122, 0.18);
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--accent-strong);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      background: var(--bg-hover);
-      border-color: var(--accent);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--text-secondary);
-      padding: 8px 12px;
-      font-size: 0.9rem;
-    }
-
-    .btn-ghost:hover:not(:disabled) {
-      background: var(--bg-subtle);
-      color: var(--text-primary);
-    }
-
-    .main-container {
-      flex: 1;
-      max-width: 740px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 28px 20px 56px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .stage-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
-      padding: 32px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    @media (max-width: 600px) {
-      .stage-card {
-        padding: 22px 18px;
-        border-radius: 14px;
+    /* 逐題進場：平滑淡入 + 微幅上滑 */
+    @keyframes questionEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.99);
       }
-      .brand-sub {
-        display: none;
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* 逐題退場：平滑淡出 + 微幅上移 */
+    @keyframes questionLeave {
+      0% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-12px) scale(0.99);
       }
     }
 
     .anim-enter {
-      animation: cardEnter 0.36s var(--ease-out) both;
+      animation: questionEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .anim-leave {
-      animation: cardLeave 0.2s ease-in both;
+      animation: questionLeave 0.22s cubic-bezier(0.4, 0, 1, 1) forwards;
     }
 
-    @keyframes cardEnter {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    /* 點擊選項時的高亮微彈回饋 */
+    @keyframes optionPulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(0.985); }
+      100% { transform: scale(1); }
     }
 
-    @keyframes cardLeave {
-      from {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      to {
-        opacity: 0;
-        transform: translateY(-8px);
-      }
-    }
-
-    .intro-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-
-    .intro-title {
-      margin: 0 0 14px;
-      font-size: clamp(1.45rem, 3vw, 1.85rem);
-      line-height: 1.3;
-      letter-spacing: -0.01em;
-    }
-
-    .intro-text p {
-      margin: 0 0 12px;
-      color: var(--text-secondary);
-      font-size: 0.98rem;
-    }
-
-    .intro-meta {
-      margin: 20px 0 26px;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
-
-    .intro-meta strong {
-      display: block;
-      color: var(--text-primary);
-      font-size: 0.92rem;
-    }
-
-    .progress-wrap {
-      margin-bottom: 24px;
-    }
-
-    .progress-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .progress-track {
-      height: 6px;
-      width: 100%;
-      background: var(--bg-subtle);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), #3b7ea1);
-      border-radius: 999px;
-      transition: width 0.42s var(--ease-out);
-    }
-
-    .section-banner {
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-subtle);
-      border-left: 3.5px solid var(--accent);
-      margin-bottom: 18px;
-    }
-
-    .section-banner-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--accent-strong);
-      margin: 0;
-    }
-
-    .section-banner-desc {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      margin: 4px 0 0;
-    }
-
-    .question-num {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--accent);
-      letter-spacing: 0.02em;
-      margin-bottom: 6px;
-    }
-
-    .question-prompt {
-      margin: 0 0 20px;
-      font-size: 1.16rem;
-      font-weight: 600;
-      line-height: 1.5;
-      color: var(--text-primary);
-    }
-
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .option-item {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      width: 100%;
-      text-align: left;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid var(--border);
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      font-size: 0.96rem;
-      cursor: pointer;
-      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.16s var(--ease-out), box-shadow 0.18s ease;
-      font-family: inherit;
-    }
-
-    .option-item:hover {
-      border-color: #9fb4c7;
-      background: var(--bg-hover);
-      transform: translateX(2px);
-    }
-
-    .option-item.selected {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      box-shadow: 0 0 0 1px rgba(44, 94, 122, 0.15);
-    }
-
-    .option-indicator {
-      flex-shrink: 0;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 2px solid var(--border-strong);
-      display: grid;
-      place-items: center;
-      transition: border-color 0.18s ease, background-color 0.18s ease;
-    }
-
-    .option-item.selected .option-indicator {
-      border-color: var(--accent);
-      background: var(--accent);
-    }
-
-    .option-item.selected .option-indicator::after {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #ffffff;
-    }
-
-    .option-label {
-      flex: 1;
-      line-height: 1.48;
-    }
-
-    .option-score-tag {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      background: var(--bg-subtle);
-      padding: 2px 8px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-
-    .card-footer {
-      margin-top: 26px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .error-hint {
-      color: #b83227;
-      font-size: 0.86rem;
-      margin-top: 10px;
-      min-height: 20px;
-    }
-
-    .complete-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: #e6f4ee;
-      color: var(--success);
-      font-size: 0.84rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin: 20px 0 24px;
-    }
-
-    .summary-box {
-      padding: 16px;
-      border-radius: var(--radius-md);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-    }
-
-    .summary-box-label {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .summary-box-value {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--accent-strong);
-    }
-
-    .sync-status {
-      font-size: 0.86rem;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-      margin-bottom: 18px;
-    }
-
-    .sync-status.ok {
-      background: #e6f4ee;
-      color: #1f5c44;
-    }
-
-    .sync-status.warn {
-      background: #fdf3e7;
-      color: #8a4b08;
+    .option-selected-pulse {
+      animation: optionPulse 0.26s ease-out;
     }
   </style>
 </head>
-<body>
-  <div class="app-shell">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <div class="brand">
-          <div class="brand-mark">心</div>
-          <div>
-            <div>心理健康素養與求助態度問卷</div>
-            <div class="brand-sub">課堂統計研究問卷（共 15 題）</div>
-          </div>
+<body class="soft-backdrop antialiased selection:bg-academic-primary/15 selection:text-academic-primary">
+  <!-- 頂部導覽與進度條 -->
+  <header class="sticky top-0 z-30 border-b border-academic-border/80 bg-white/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-2.5">
+        <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-academic-primaryLight text-sm font-bold text-academic-primary">
+          心
+        </span>
+        <div>
+          <h1 class="text-sm font-semibold text-academic-text sm:text-base">
+            心理健康素養與求助態度問卷
+          </h1>
+          <p id="headerSubtitle" class="text-xs text-academic-muted">
+            課堂統計研究問卷（共 15 題）
+          </p>
         </div>
-        <button type="button" class="btn btn-ghost" id="topRestartBtn" style="display: none;">重新填寫</button>
       </div>
-    </header>
 
-    <main class="main-container">
-      <div id="stage" class="stage-card anim-enter"></div>
-    </main>
+      <button
+        id="viewSwitchBtn"
+        type="button"
+        class="rounded-xl border border-academic-border bg-white px-3.5 py-2 text-xs font-medium text-academic-text shadow-sm transition hover:border-academic-primary/50 hover:bg-academic-primaryLight/40 sm:text-sm"
+      >
+        統計後台與匯出
+      </button>
+    </div>
+
+    <!-- 頂部進度條 -->
+    <div class="h-1.5 w-full bg-academic-soft">
+      <div
+        id="progressBarFill"
+        class="h-full rounded-r-full bg-academic-primary transition-all duration-500 ease-out"
+        style="width: 0%;"
+      ></div>
+    </div>
+  </header>
+
+  <!-- 非阻塞式系統提示 Toast -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="pointer-events-none fixed bottom-6 left-1/2 z-50 w-[90%] max-w-md -translate-x-1/2 translate-y-6 opacity-0 transition-all duration-300"
+  >
+    <div class="rounded-2xl border border-academic-border bg-slate-800 px-4 py-3 text-center text-xs font-medium text-white shadow-xl sm:text-sm">
+      <span id="toastMessage"></span>
+    </div>
   </div>
 
-  <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyAKWIvdEfzvpjkR9l6Bx8-RTolWCq07QwubFEXJ7KiSI5wfHGKgQa5m0ZHs-dqMBBx/exec";
-    const STORAGE_KEY = "mh_literacy_help_seeking_responses_v1";
+  <!-- 主內容區 -->
+  <main class="mx-auto flex min-h-[calc(100vh-68px)] max-w-3xl flex-col justify-center px-4 py-8 sm:px-6 sm:py-12">
+    <!-- ==================== 視圖一：問卷作答流程 ==================== -->
+    <section id="surveyView" class="w-full">
+      <!-- 階段 0：首頁介紹與開始 -->
+      <div id="introCard" class="anim-enter rounded-3xl border border-academic-border bg-white p-6 shadow-[0_10px_35px_-12px_rgba(30,41,59,0.08)] sm:p-10">
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
+          <span class="rounded-full bg-academic-primaryLight px-3.5 py-1 text-xs font-semibold text-academic-primary">
+            課堂作業研究問卷
+          </span>
+          <span id="draftBadge" class="hidden rounded-full bg-academic-accentLight px-3.5 py-1 text-xs font-medium text-academic-accent">
+            已偵測到本機暫存進度
+          </span>
+        </div>
 
-    const QUESTIONS = [
-      {
-        id: "q1",
-        number: 1,
-        section: null,
-        prompt: "1. 在決定要向誰求助之前，哪一個因素最先影響您的選擇？",
-        type: "nominal",
-        options: [
-          { label: "對方的專業能力或經驗", value: "對方的專業能力或經驗" },
-          { label: "與對方的信任度與安全感", value: "與對方的信任度與安全感" },
-          { label: "對方的情緒承接度與同理心", value: "對方的情緒承接度與同理心" },
-          { label: "時間取得與便利性", value: "時間取得與便利性" },
-          { label: "關係界線與後續影響", value: "關係界線與後續影響" },
-          { label: "其他原因", value: "其他原因" }
-        ]
-      },
-      {
-        id: "q2",
-        number: 2,
-        section: null,
-        prompt: "2. 當您有困擾卻「不想求助」或「猶豫不決」時，第一個考慮的原因是什麼？",
-        type: "nominal",
-        options: [
-          { label: "認為事情還沒有嚴重到需要麻煩別人的程度", value: "認為事情還沒有嚴重到需要麻煩別人的程度" },
-          { label: "擔心說出來會被貼標籤，被認為很脆弱或沒能力", value: "擔心說出來會被貼標籤，被認為很脆弱或沒能力" },
-          { label: "過去曾有「求助卻沒有得到幫助，甚至被否定或二次傷害」的經驗", value: "過去曾有「求助卻沒有得到幫助，甚至被否定或二次傷害」的經驗" },
-          { label: "不確定如何清楚表達自己的困擾，害怕對方聽不懂或抓錯重點", value: "不確定如何清楚表達自己的困擾，害怕對方聽不懂或抓錯重點" },
-          { label: "認為旁人很難真正理解自己的處境，不如自己想辦法", value: "認為旁人很難真正理解自己的處境，不如自己想辦法" },
-          { label: "其他原因", value: "其他原因" }
-        ]
-      },
-      {
-        id: "q3",
-        number: 3,
-        section: {
-          title: "第 3～5 題｜心理困擾辨識與求助資源的熟悉程度",
-          desc: "請依您目前的實際感受，選擇最符合的程度。"
-        },
-        prompt: "3. 您對於辨識自己的情緒困擾是否已影響日常生活，有多熟悉？",
-        type: "familiarity",
-        options: [
-          { label: "完全不熟悉", score: 1 },
-          { label: "不太熟悉", score: 2 },
-          { label: "普通", score: 3 },
-          { label: "熟悉", score: 4 },
-          { label: "非常熟悉", score: 5 }
-        ]
-      },
-      {
-        id: "q4",
-        number: 4,
-        section: {
-          title: "第 3～5 題｜心理困擾辨識與求助資源的熟悉程度",
-          desc: "請依您目前的實際感受，選擇最符合的程度。"
-        },
-        prompt: "4. 您對於自己可以使用的心理諮商資源，有多熟悉？",
-        type: "familiarity",
-        options: [
-          { label: "完全不熟悉", score: 1 },
-          { label: "不太熟悉", score: 2 },
-          { label: "普通", score: 3 },
-          { label: "熟悉", score: 4 },
-          { label: "非常熟悉", score: 5 }
-        ]
-      },
-      {
-        id: "q5",
-        number: 5,
-        section: {
-          title: "第 3～5 題｜心理困擾辨識與求助資源的熟悉程度",
-          desc: "請依您目前的實際感受，選擇最符合的程度。"
-        },
-        prompt: "5. 您對於如何預約心理諮商，有多熟悉？",
-        type: "familiarity",
-        options: [
-          { label: "完全不熟悉", score: 1 },
-          { label: "不太熟悉", score: 2 },
-          { label: "普通", score: 3 },
-          { label: "熟悉", score: 4 },
-          { label: "非常熟悉", score: 5 }
-        ]
-      },
-      {
-        id: "q6",
-        number: 6,
-        section: {
-          title: "第 6～15 題｜向心理師求助的意願",
-          desc: "請想像下列各題困擾都已持續數週，且影響您的日常生活，每題請選一個最符合您想法的選項（非常不願意1分，不太願意2分，普通3分，願意4分，非常願意5分）"
-        },
-        prompt: "6. 如果您因課業壓力而感到焦慮，您有多願意向心理師求助？",
-        type: "willingness",
-        options: [
-          { label<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>心理健康素養與求助態度問卷</title>
-  <style>
-    :root {
-      --bg-canvas: #f5f7f9;
-      --bg-surface: #ffffff;
-      --bg-subtle: #eef2f6;
-      --bg-hover: #f8fafc;
-      --text-primary: #17202a;
-      --text-secondary: #4a5568;
-      --text-muted: #718096;
-      --accent: #2c5e7a;
-      --accent-soft: #e6f0f5;
-      --accent-strong: #1e4358;
-      --success: #2b7a5b;
-      --border: #dce3ea;
-      --border-strong: #c5d0dc;
-      --shadow-sm: 0 2px 8px rgba(23, 32, 42, 0.04);
-      --shadow-md: 0 12px 32px rgba(23, 32, 42, 0.07);
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-sm: 8px;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-    }
+        <h2 class="text-2xl font-bold tracking-tight text-academic-text sm:text-3xl">
+          心理健康素養與求助態度問卷
+        </h2>
 
-    * {
-      box-sizing: border-box;
-    }
+        <div class="mt-5 space-y-3.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+          <p>
+            您好！這是一份課堂作業問卷，旨在了解人們遇到心理困擾時，最可能先向誰求助、對心理諮商資源的熟悉程度，以及在不同情境下向心理師求助的意願。
+          </p>
+          <p>
+            本問卷共 15 題，每題請選一個最符合您想法的答案。若您沒有遇過題目描述的情況，請想像自己處於該情境時最可能的反應。作答沒有對錯，請依自己的想法填答。
+          </p>
+          <p>
+            填答由您自行決定。回覆將用於課堂作業的統計分析，報告會以整體結果呈現。謝謝您的協助！
+          </p>
+        </div>
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-      background: radial-gradient(circle at top, #f9fbfc 0%, var(--bg-canvas) 68%);
-      color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
+        <div class="mt-8 flex flex-col items-center justify-between gap-4 border-t border-academic-border pt-6 sm:flex-row">
+          <p class="text-xs text-academic-muted">
+            作答過程支援自動過渡與鍵盤數字鍵（1–6）快速選擇
+          </p>
+          <button
+            id="startSurveyBtn"
+            type="button"
+            class="w-full rounded-2xl bg-academic-primary px-7 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-academic-primaryHover active:scale-[0.99] sm:w-auto sm:text-base"
+          >
+            開始填寫問卷 →
+          </button>
+        </div>
+      </div>
 
-    .app-shell {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+      <!-- 階段 1：逐題作答卡片 -->
+      <div id="questionCard" class="hidden rounded-3xl border border-academic-border bg-white p-6 shadow-[0_10px_35px_-12px_rgba(30,41,59,0.08)] sm:p-10">
+        <!-- 區塊分類標籤與情境說明（特別於第3題、第6題與各題顯示對應區塊） -->
+        <div id="sectionBanner" class="mb-5 rounded-2xl border border-academic-primary/20 bg-academic-primaryLight/60 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="sectionTag" class="text-xs font-bold tracking-wide text-academic-primary sm:text-sm">
+              第1～2題｜求助決策與猶豫原因
+            </span>
+            <span id="qCounterBadge" class="rounded-full bg-white px-3 py-0.5 text-xs font-semibold text-academic-muted shadow-sm">
+              第 1 / 15 題
+            </span>
+          </div>
+          <p id="sectionDesc" class="mt-1.5 hidden text-xs leading-relaxed text-slate-600 sm:text-sm"></p>
+        </div>
 
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
+        <!-- 題目文字 -->
+        <h2 id="questionTitle" class="text-lg font-bold leading-snug text-academic-text sm:text-2xl">
+          題目載入中...
+        </h2>
 
-    .topbar-inner {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
+        <!-- 選項列表容器 -->
+        <div id="optionsContainer" class="mt-6 space-y-2.5" role="radiogroup">
+          <!-- 動態產生選項 -->
+        </div>
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 600;
-      font-size: 0.98rem;
-      color: var(--text-primary);
-    }
+        <!-- 底部導覽按鈕 -->
+        <div class="mt-8 flex items-center justify-between gap-3 border-t border-academic-border pt-5">
+          <button
+            id="prevBtn"
+            type="button"
+            class="rounded-xl border border-academic-border bg-white px-4 py-2.5 text-xs font-medium text-slate-600 transition hover:bg-academic-soft disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm"
+          >
+            ← 上一題
+          </button>
 
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
-      font-size: 0.85rem;
-      font-weight: 700;
-      border: 1px solid rgba(44, 94, 122, 0.16);
-    }
-
-    .brand-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      font-weight: 400;
-    }
-
-    .btn {
-      appearance: none;
-      border: 1px solid transparent;
-      border-radius: var(--radius-sm);
-      padding: 10px 18px;
-      font-size: 0.94rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: transform 0.16s var(--ease-out), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      font-family: inherit;
-    }
-
-    .btn:active:not(:disabled) {
-      transform: scale(0.985);
-    }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(44, 94, 122, 0.18);
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--accent-strong);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      background: var(--bg-hover);
-      border-color: var(--accent);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      color: var(--text-secondary);
-      padding: 8px 12px;
-      font-size: 0.9rem;
-    }
-
-    .btn-ghost:hover:not(:disabled) {
-      background: var(--bg-subtle);
-      color: var(--text-primary);
-    }
-
-    .main-container {
-      flex: 1;
-      max-width: 740px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 28px 20px 56px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .stage-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-md);
-      padding: 32px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    @media (max-width: 600px) {
-      .stage-card {
-        padding: 22px 18px;
-        border-radius: 14px;
-      }
-      .brand-sub {
-        display: none;
-      }
-    }
-
-    .anim-enter {
-      animation: cardEnter 0.36s var(--ease-out) both;
-    }
-
-    .anim-leave {
-      animation: cardLeave 0.2s ease-in both;
-    }
-
-    @keyframes cardEnter {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes cardLeave {
-      from {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      to {
-        opacity: 0;
-        transform: translateY(-8px);
-      }
-    }
-
-    .intro-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
-
-    .intro-title {
-      margin: 0 0 14px;
-      font-size: clamp(1.45rem, 3vw, 1.85rem);
-      line-height: 1.3;
-      letter-spacing: -0.01em;
-    }
-
-    .intro-text p {
-      margin: 0 0 12px;
-      color: var(--text-secondary);
-      font-size: 0.98rem;
-    }
-
-    .intro-meta {
-      margin: 20px 0 26px;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-    }
-
-    .intro-meta strong {
-      display: block;
-      color: var(--text-primary);
-      font-size: 0.92rem;
-    }
-
-    .progress-wrap {
-      margin-bottom: 24px;
-    }
-
-    .progress-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .progress-track {
-      height: 6px;
-      width: 100%;
-      background: var(--bg-subtle);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), #3b7ea1);
-      border-radius: 999px;
-      transition: width 0.42s var(--ease-out);
-    }
-
-    .section-banner {
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-subtle);
-      border-left: 3.5px solid var(--accent);
-      margin-bottom: 18px;
-    }
-
-    .section-banner-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--accent-strong);
-      margin: 0;
-    }
-
-    .section-banner-desc {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      margin: 4px 0 0;
-    }
-
-    .question-num {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--accent);
-      letter-spacing: 0.02em;
-      margin-bottom: 6px;
-    }
-
-    .question-prompt {
-      margin: 0 0 20px;
-      font-size: 1.16rem;
-      font-weight: 600;
-      line-height: 1.5;
-      color: var(--text-primary);
-    }
-
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .option-item {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      width: 100%;
-      text-align: left;
-      padding: 14px 16px;
-      border-radius: var(--radius-md);
-      border: 1.5px solid var(--border);
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      font-size: 0.96rem;
-      cursor: pointer;
-      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.16s var(--ease-out), box-shadow 0.18s ease;
-      font-family: inherit;
-    }
-
-    .option-item:hover {
-      border-color: #9fb4c7;
-      background: var(--bg-hover);
-      transform: translateX(2px);
-    }
-
-    .option-item.selected {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      box-shadow: 0 0 0 1px rgba(44, 94, 122, 0.15);
-    }
-
-    .option-indicator {
-      flex-shrink: 0;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 2px solid var(--border-strong);
-      display: grid;
-      place-items: center;
-      transition: border-color 0.18s ease, background-color 0.18s ease;
-    }
-
-    .option-item.selected .option-indicator {
-      border-color: var(--accent);
-      background: var(--accent);
-    }
-
-    .option-item.selected .option-indicator::after {
-      content: "";
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #ffffff;
-    }
-
-    .option-label {
-      flex: 1;
-      line-height: 1.48;
-    }
-
-    .option-score-tag {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      background: var(--bg-subtle);
-      padding: 2px 8px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
-
-    .card-footer {
-      margin-top: 26px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .error-hint {
-      color: #b83227;
-      font-size: 0.86rem;
-      margin-top: 10px;
-      min-height: 20px;
-    }
-
-    .complete-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: #e6f4ee;
-      color: var(--success);
-      font-size: 0.84rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin: 20px 0 24px;
-    }
-
-    .summary-box {
-      padding: 16px;
-      border-radius: var(--radius-md);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-    }
-
-    .summary-box-label {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .summary-box-value {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--accent-strong);
-    }
-
-    .sync-status {
-      font-size: 0.86rem;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-      margin-bottom: 18px;
-    }
-
-    .sync-status.ok {
-      background: #e6f4ee;
-      color: #1f5c44;
-    }
-
-    .sync-status.warn {
-      background: #fdf3e7;
-      color: #8a4b08;
-    }
-  </style>
-</head>
-<body>
-  <div class="app-shell">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <div class="brand">
-          <div class="brand-mark">心</div>
-          <div>
-            <div>心理健康素養與求助態度問卷</div>
-            <div class="brand-sub">課堂統計研究問卷（共 15 題）</div>
+          <div class="flex items-center gap-2.5">
+            <button
+              id="backHomeBtn"
+              type="button"
+              class="rounded-xl px-3 py-2.5 text-xs font-medium text-academic-muted transition hover:text-academic-text sm:text-sm"
+            >
+              返回首頁
+            </button>
+            <button
+              id="nextBtn"
+              type="button"
+              class="rounded-xl bg-academic-primary px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-academic-primaryHover disabled:cursor-not-allowed disabled:opacity-40 sm:text-sm"
+            >
+              下一題 →
+            </button>
           </div>
         </div>
-        <button type="button" class="btn btn-ghost" id="topRestartBtn" style="display: none;">重新填寫</button>
       </div>
-    </header>
 
-    <main class="main-container">
-      <div id="stage" class="stage-card anim-enter"></div>
-    </main>
-  </div>
+      <!-- 階段 2：感謝頁面與個人作答摘要 -->
+      <div id="resultCard" class="hidden rounded-3xl border border-academic-border bg-white p-6 shadow-[0_10px_35px_-12px_rgba(30,41,59,0.08)] sm:p-10">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <span class="rounded-full bg-academic-accentLight px-3.5 py-1 text-xs font-semibold text-academic-accent">
+            問卷填答完成
+          </span>
+          <span id="resultIdBadge" class="text-xs font-medium text-academic-muted">
+            樣本編號：--
+          </span>
+        </div>
+
+        <h2 class="text-2xl font-bold text-academic-text sm:text-3xl">
+          非常感謝您的協助與填答！
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
+          您的回覆已匿名儲存於本機統計資料集中。以下為您本次作答的兩個核心量表構面平均分數摘要（滿分 5.00 分）：
+        </p>
+
+        <!-- 兩個構面平均分摘要卡片 -->
+        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="rounded-2xl border border-academic-border bg-academic-bg p-5">
+            <p class="text-xs font-semibold text-academic-primary">第 3～5 題｜資源熟悉程度</p>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span id="resFamiliarityMean" class="text-3xl font-bold text-academic-text">--</span>
+              <span class="text-xs text-academic-muted">/ 5.00</span>
+            </div>
+            <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-academic-border">
+              <div id="resFamiliarityBar" class="h-full rounded-full bg-academic-primary transition-all duration-500" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-academic-border bg-academic-bg p-5">
+            <p class="text-xs font-semibold text-academic-accent">第 6～15 題｜向心理師求助意願</p>
+            <div class="mt-2 flex items-baseline gap-2">
+              <span id="resWillingnessMean" class="text-3xl font-bold text-academic-text">--</span>
+              <span class="text-xs text-academic-muted">/ 5.00</span>
+            </div>
+            <div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-academic-border">
+              <div id="resWillingnessBar" class="h-full rounded-full bg-academic-accent transition-all duration-500" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 操作按鈕 -->
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-academic-border pt-6">
+          <button
+            id="retakeBtn"
+            type="button"
+            class="rounded-xl border border-academic-border bg-white px-4 py-2.5 text-xs font-medium text-slate-600 transition hover:bg-academic-soft sm:text-sm"
+          >
+            重新填寫一份
+          </button>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              id="quickCsvBtn"
+              type="button"
+              class="rounded-xl border border-academic-accent/40 bg-academic-accentLight px-4 py-2.5 text-xs font-semibold text-academic-accent transition hover:bg-academic-accent hover:text-white sm:text-sm"
+            >
+              匯出 CSV
+            </button>
+            <button
+              id="goStatsBtn"
+              type="button"
+              class="rounded-xl bg-academic-primary px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-academic-primaryHover sm:text-sm"
+            >
+              前往統計後台與匯出 →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 視圖二：統計後台與匯出 ==================== -->
+    <section id="statsView" class="hidden w-full">
+      <div class="rounded-3xl border border-academic-border bg-white p-6 shadow-[0_10px_35px_-12px_rgba(30,41,59,0.08)] sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-academic-border pb-4">
+          <div>
+            <span class="rounded-full bg-academic-primaryLight px-3 py-1 text-xs font-semibold text-academic-primary">
+              統計課資料管理
+            </span>
+            <h2 class="mt-2 text-xl font-bold text-academic-text sm:text-2xl">
+              統計後台與資料匯出
+            </h2>
+          </div>
+
+          <button
+            id="backToSurveyBtn"
+            type="button"
+            class="rounded-xl border border-academic-border bg-white px-4 py-2 text-xs font-medium text-slate-600 transition hover:bg-academic-soft sm:text-sm"
+          >
+            ← 返回問卷畫面
+          </button>
+        </div>
+
+        <p class="mt-3 text-xs leading-relaxed text-slate-600 sm:text-sm">
+          此處彙整本瀏覽器累積的所有作答樣本（包含第 1～15 題編碼數值與構面平均分）。匯出的 CSV 檔案已包含 UTF-8 BOM，可直接使用 Excel、SPSS、R 或 jamovi 開啟進行統計分析。
+        </p>
+
+        <!-- 匯出與工具按鈕 -->
+        <div class="mt-5 flex flex-wrap items-center gap-2.5">
+          <button
+            id="exportCsvBtn"
+            type="button"
+            class="rounded-xl bg-academic-accent px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:opacity-90 sm:text-sm"
+          >
+            下載 CSV（含 UTF-8 BOM）
+          </button>
+          <button
+            id="exportJsonBtn"
+            type="button"
+            class="rounded-xl border border-academic-border bg-white px-4 py-2.5 text-xs font-semibold text-academic-text transition hover:bg-academic-soft sm:text-sm"
+          >
+            下載 JSON 原始檔
+          </button>
+          <button
+            id="seedDemoBtn"
+            type="button"
+            class="rounded-xl border border-academic-primary/40 bg-academic-primaryLight px-4 py-2.5 text-xs font-semibold text-academic-primary transition hover:bg-academic-primary hover:text-white sm:text-sm"
+          >
+            + 產生 15 筆模擬測試樣本
+          </button>
+          <button
+            id="clearAllBtn"
+            type="button"
+            class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-medium text-rose-600 transition hover:bg-rose-100 sm:text-sm"
+          >
+            清空所有樣本
+          </button>
+        </div>
+
+        <!-- 敘述統計摘要卡片 -->
+        <div id="statsSummaryGrid" class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <!-- 動態產生 -->
+        </div>
+
+        <!-- 簡易敘述統計長條圖 -->
+        <div class="mt-6 rounded-2xl border border-academic-border bg-academic-bg p-5">
+          <h3 class="text-xs font-bold tracking-wide text-academic-muted uppercase">
+            各構面整體平均分數（1.00 – 5.00）
+          </h3>
+          <div id="statsBarsContainer" class="mt-4 space-y-3.5">
+            <!-- 動態產生 -->
+          </div>
+        </div>
+
+        <!-- 樣本明細表格 -->
+        <div class="mt-6 overflow-hidden rounded-2xl border border-academic-border">
+          <div class="max-h-[360px] overflow-auto">
+            <table class="min-w-full border-collapse text-left text-xs">
+              <thead class="sticky top-0 border-b border-academic-border bg-academic-soft text-slate-600">
+                <tr>
+                  <th class="px-3.5 py-3 font-semibold">樣本編號</th>
+                  <th class="px-3.5 py-3 font-semibold">Q1 決策因素</th>
+                  <th class="px-3.5 py-3 font-semibold">Q2 猶豫原因</th>
+                  <th class="px-3.5 py-3 font-semibold">熟悉度平均 (Q3-5)</th>
+                  <th class="px-3.5 py-3 font-semibold">求助意願平均 (Q6-15)</th>
+                  <th class="px-3.5 py-3 font-semibold">填答時間</th>
+                </tr>
+              </thead>
+              <tbody id="statsTableBody" class="divide-y divide-academic-border bg-white text-slate-700">
+                <!-- 動態產生 -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyAKWIvdEfzvpjkR9l6Bx8-RTolWCq07QwubFEXJ7KiSI5wfHGKgQa5m0ZHs-dqMBBx/exec";
-    const STORAGE_KEY = "mh_literacy_help_seeking_responses_v1";
+    /**
+     * =========================================================================
+     * 《心理健康素養與求助態度問卷》互動邏輯與統計資料管理
+     * =========================================================================
+     */
 
+    const STORAGE_KEYS = {
+      DRAFT: 'mhl_survey_draft_v1',
+      SUBMISSIONS: 'mhl_survey_submissions_v1',
+    };
+
+    const FAMILIARITY_OPTIONS = [
+      { value: 1, label: '完全不熟悉' },
+      { value: 2, label: '不太熟悉' },
+      { value: 3, label: '普通' },
+      { value: 4, label: '熟悉' },
+      { value: 5, label: '非常熟悉' },
+    ];
+
+    const WILLINGNESS_OPTIONS = [
+      { value: 1, label: '非常不願意' },
+      { value: 2, label: '不太願意' },
+      { value: 3, label: '普通' },
+      { value: 4, label: '願意' },
+      { value: 5, label: '非常願意' },
+    ];
+
+    // 完整 15 題題庫（與使用者提供之問卷完全一致）
     const QUESTIONS = [
       {
-        id: "q1",
-        number: 1,
-        section: null,
-        prompt: "1. 在決定要向誰求助之前，哪一個因素最先影響您的選擇？",
-        type: "nominal",
+        id: 'Q1',
+        sectionTag: '第 1～2 題｜求助決策與猶豫原因',
+        sectionDesc: '',
+        type: 'single',
+        text: '1. 在決定要向誰求助之前，哪一個因素最先影響您的選擇？',
         options: [
-          { label: "對方的專業能力或經驗", value: "對方的專業能力或經驗" },
-          { label: "與對方的信任度與安全感", value: "與對方的信任度與安全感" },
-          { label: "對方的情緒承接度與同理心", value: "對方的情緒承接度與同理心" },
-          { label: "時間取得與便利性", value: "時間取得與便利性" },
-          { label: "關係界線與後續影響", value: "關係界線與後續影響" },
-          { label: "其他原因", value: "其他原因" }
-        ]
+          { value: 1, label: '對方的專業能力或經驗' },
+          { value: 2, label: '與對方的信任度與安全感' },
+          { value: 3, label: '對方的情緒承接度與同理心' },
+          { value: 4, label: '時間取得與便利性' },
+          { value: 5, label: '關係界線與後續影響' },
+          { value: 6, label: '其他原因' },
+        ],
       },
       {
-        id: "q2",
-        number: 2,
-        section: null,
-        prompt: "2. 當您有困擾卻「不想求助」或「猶豫不決」時，第一個考慮的原因是什麼？",
-        type: "nominal",
+        id: 'Q2',
+        sectionTag: '第 1～2 題｜求助決策與猶豫原因',
+        sectionDesc: '',
+        type: 'single',
+        text: '2. 當您有困擾卻「不想求助」或「猶豫不決」時，第一個考慮的原因是什麼？',
         options: [
-          { label: "認為事情還沒有嚴重到需要麻煩別人的程度", value: "認為事情還沒有嚴重到需要麻煩別人的程度" },
-          { label: "擔心說出來會被貼標籤，被認為很脆弱或沒能力", value: "擔心說出來會被貼標籤，被認為很脆弱或沒能力" },
-          { label: "過去曾有「求助卻沒有得到幫助，甚至被否定或二次傷害」的經驗", value: "過去曾有「求助卻沒有得到幫助，甚至被否定或二次傷害」的經驗" },
-          { label: "不確定如何清楚表達自己的困擾，害怕對方聽不懂或抓錯重點", value: "不確定如何清楚表達自己的困擾，害怕對方聽不懂或抓錯重點" },
-          { label: "認為旁人很難真正理解自己的處境，不如自己想辦法", value: "認為旁人很難真正理解自己的處境，不如自己想辦法" },
-          { label: "其他原因", value: "其他原因" }
-        ]
+          { value: 1, label: '認為事情還沒有嚴重到需要麻煩別人的程度' },
+          { value: 2, label: '擔心說出來會被貼標籤，被認為很脆弱或沒能力' },
+          { value: 3, label: '過去曾有「求助卻沒有得到幫助，甚至被否定或二次傷害」的經驗' },
+          { value: 4, label: '不確定如何清楚表達自己的困擾，害怕對方聽不懂或抓錯重點' },
+          { value: 5, label: '認為旁人很難真正理解自己的處境，不如自己想辦法' },
+          { value: 6, label: '其他原因' },
+        ],
       },
       {
-        id: "q3",
-        number: 3,
-        section: {
-          title: "第 3～5 題｜心理困擾辨識與求助資源的熟悉程度",
-          desc: "請依您目前的實際感受，選擇最符合的程度。"
-        },
-        prompt: "3. 您對於辨識自己的情緒困擾是否已影響日常生活，有多熟悉？",
-        type: "familiarity",
-        options: [
-          { label: "完全不熟悉", score: 1 },
-          { label: "不太熟悉", score: 2 },
-          { label: "普通", score: 3 },
-          { label: "熟悉", score: 4 },
-          { label: "非常熟悉", score: 5 }
-        ]
+        id: 'Q3',
+        sectionTag: '第 3～5 題｜心理困擾辨識與求助資源的熟悉程度',
+        sectionDesc: '請依您目前的了解程度作答（1 = 完全不熟悉 ～ 5 = 非常熟悉）。',
+        type: 'likert',
+        text: '3. 您對於辨認自己的情緒困擾是否已影響日常生活，有多熟悉？',
+        options: FAMILIARITY_OPTIONS,
       },
       {
-        id: "q4",
-        number: 4,
-        section: {
-          title: "第 3～5 題｜心理困擾辨識與求助資源的熟悉程度",
-          desc: "請依您目前的實際感受，選擇最符合的程度。"
-        },
-        prompt: "4. 您對於自己可以使用的心理諮商資源，有多熟悉？",
-        type: "familiarity",
-        options: [
-          { label: "完全不熟悉", score: 1 },
-          { label: "不太熟悉", score: 2 },
-          { label: "普通", score: 3 },
-          { label: "熟悉", score: 4 },
-          { label: "非常熟悉", score: 5 }
-        ]
+        id: 'Q4',
+        sectionTag: '第 3～5 題｜心理困擾辨識與求助資源的熟悉程度',
+        sectionDesc: '請依您目前的了解程度作答（1 = 完全不熟悉 ～ 5 = 非常熟悉）。',
+        type: 'likert',
+        text: '4. 您對於自己可以使用的心理諮商資源，有多熟悉？',
+        options: FAMILIARITY_OPTIONS,
       },
       {
-        id: "q5",
-        number: 5,
-        section: {
-          title: "第 3～5 題｜心理困擾辨識與求助資源的熟悉程度",
-          desc: "請依您目前的實際感受，選擇最符合的程度。"
-        },
-        prompt: "5. 您對於如何預約心理諮商，有多熟悉？",
-        type: "familiarity",
-        options: [
-          { label: "完全不熟悉", score: 1 },
-          { label: "不太熟悉", score: 2 },
-          { label: "普通", score: 3 },
-          { label: "熟悉", score: 4 },
-          { label: "非常熟悉", score: 5 }
-        ]
+        id: 'Q5',
+        sectionTag: '第 3～5 題｜心理困擾辨識與求助資源的熟悉程度',
+        sectionDesc: '請依您目前的了解程度作答（1 = 完全不熟悉 ～ 5 = 非常熟悉）。',
+        type: 'likert',
+        text: '5. 您對於如何預約心理諮商，有多熟悉？',
+        options: FAMILIARITY_OPTIONS,
       },
       {
-        id: "q6",
-        number: 6,
-        section: {
-          title: "第 6～15 題｜向心理師求助的意願",
-          desc: "請想像下列各題困擾都已持續數週，且影響您的日常生活，每題請選一個最符合您想法的選項（非常不願意1分，不太願意2分，普通3分，願意4分，非常願意5分）"
-        },
-        prompt: "6. 如果您因課業壓力而感到焦慮，您有多願意向心理師求助？",
-        type: "willingness",
-        options: [
-          { label
+        id: 'Q6',
+        sectionTag: '第 6～15 題｜向心理師求助的意願',
+        sectionDesc:
+          '請想像下列各題困擾都已持續數週，且影響您的日常生活，每題請選一個最符合您想法的選項（非常不願意1分，不太願意2分，普通3分，願意4分，非常願意5分）',
+        type: 'likert',
+        text: '6. 如果您因課業壓力而感到焦慮，您有多願意向心理師求助？',
+        options: WILLINGNESS_OPTIONS,
+      },
+      {
+        id: 'Q7',
+        sectionTag: '第 6～15 題｜向心理師求助的意願',
+        sectionDesc:
+          '請想像下列各題困擾都已持續數週，且影響您的日常生活，每題請選一個最符合您想法的選項（非常不願意1分，不太願意2分，普通3分，願意4分，非常願意5分）',
+        type: 'likert',
+        text: '7. 如果您因與家人發生衝突而感到難受，您有多願意向心理師求助？',
+        options: WILLINGNESS_OPTIONS,
+      },
+      {
+        id: 'Q8',
+        sectionTag: '第 6～15 題｜向心理師求助的意願',
+        sectionDesc:
+          '請想像下列各題困擾都已持續數週，且影響您的日常生活，每題請選一個最符合您想法的選項（非常不願意1分，不太願意2分，普通3分，願意4分，非常願意5分）',
+        type: 'likert',
+        text: '8. 如果您因與朋友關係緊張而感到困擾，您有多願意向心理師求助？',
+        options: WILLINGNESS_OPTIONS,
+      },
+      {
+        id: 'Q9',
+        sectionTag: '第 6～15 題｜向心理師求助的意願',
+        sectionDesc:
+          '請想像下列各題困擾都已持續數週，且影響您的日常生活，每題請選一個最符合您想法的選項（非常不願意1分，不太願意2分，普通3分，願意4分，非常願意5分）',
+        type: 'likert',
+        text: '9. 如果您因一段重要關係結束而情緒低落，您有多願意向心理師求助？',
+        options: WILLINGNESS_OPTIONS,
+      },
+      {
+        id: 'Q10',
+        sectionTag: '第 6～15 題｜向心理師求助的意願',
+        sectionDesc:
+          '請想像下列各題困擾都已持續數週，且影響您的日常生活，每題請選一個最符合您想法的選項（非常不願意1分，不太願意2分，普通3分，願意4分，非常願意5分）',
+        type: 'likert',
+        text: '10. 如果您因對未來方向感到迷惘而不安，您有多願意向心理師求助？',
+        options: WILLINGNESS_OPTIONS,
+      },
+      {
+        id: 'Q11',
+        sectionTag: '第 6～15 題｜向心理師求助的意願',
+        sectionDesc:
+          '請想像下列各題困擾都已持續數週，且影響您的日常生活，每題請選一個最符合您想法的選項（非常不願意1分，不太願意2分，普通3分，願意4分，非常願意5分）',
+        type: 'likert',
+        text: '11. 如果您覺得自己在團體裡格格不入，感到孤單，您有多願意向心理師求助？',
+        options: WILLINGNESS_OPTIONS,
+      },
+      {
+        id: 'Q12',
+        sectionTag: '第 6～15 題｜向心理師求助的意願',
+        sectionDesc:
+          '請想像下列各題困擾都已持續數週，且影響您的日常生活，每題請選一個最符合您想法的選項（非常不願意1分，不太願意2分，普通3分，願意4分，非常願意5分）',
+        type: 'likert',
+        text: '12. 如果您經歷一次重要挫折後，經常否定自己，您有多願意向心理師求助？',
+        options: WILLINGNESS_OPTIONS,
+      },
+      {
+        id: 'Q13',
+        sectionTag: '第 6～15 題｜向心理師求助的意願',
+        sectionDesc:
+          '請想像下列各題困擾都已持續數週，且影響您的日常生活，每題請選一個最符合您想法的選項（非常不願意1分，不太願意2分，普通3分，願意4分，非常願意5分）',
+        type: 'likert',
+        text: '13. 如果您一想到在眾人面前發言就感到緊張，您有多願意向心理師求助？',
+        options: WILLINGNESS_OPTIONS,
+      },
+      {
+        id: 'Q14',
+        sectionTag: '第 6～15 題｜向心理師求助的意願',
+        sectionDesc:
+          '請想像下列各題困擾都已持續數週，且影響您的日常生活，每題請選一個最符合您想法的選項（非常不願意1分，不太願意2分，普通3分，願意4分，非常願意5分）',
+        type: 'likert',
+        text: '14. 如果您因難以適應新的生活環境而感到不安，您有多願意向心理師求助？',
+        options: WILLINGNESS_OPTIONS,
+      },
+      {
+        id: 'Q15',
+        sectionTag: '第 6～15 題｜向心理師求助的意願',
+        sectionDesc:
+          '請想像下列各題困擾都已持續數週，且影響您的日常生活，每題請選一個最符合您想法的選項（非常不願意1分，不太願意2分，普通3分，願意4分，非常願意5分）',
+        type: 'likert',
+        text: '15. 如果您因心裡反覆想著煩惱而難以入睡，您有多願意向心理師求助？',
+        options: WILLINGNESS_OPTIONS,
+      },
+    ];
+
+    const state = {
+      view: 'survey', // 'survey' | 'stats'
+      phase: 'intro', // 'intro' | 'question' | 'result'
+      currentIndex: 0,
+      answers: {},
+      isTransitioning: false,
+    };
+
+    const els = {
+      viewSwitchBtn: document.getElementById('viewSwitchBtn'),
+      progressBarFill: document.getElementById('progressBarFill'),
+      toastBanner: document.getElementById('toastBanner'),
+      toastMessage: document.getElementById('toastMessage'),
+      surveyView: document.getElementById('surveyView'),
+      statsView: document.getElementById('statsView'),
+      introCard: document.getElementById('introCard'),
+      draftBadge: document.getElementById('draftBadge'),
+      startSurveyBtn: document.getElementById('startSurveyBtn'),
+      questionCard: document.getElementById('questionCard'),
+      sectionTag: document.getElementById('sectionTag'),
+      qCounterBadge: document.getElementById('qCounterBadge'),
+      sectionDesc: document.getElementById('sectionDesc'),
+      questionTitle: document.getElementById('questionTitle'),
+      optionsContainer: document.getElementById('optionsContainer'),
+      prevBtn: document.getElementById('prevBtn'),
+      backHomeBtn: document.getElementById('backHomeBtn'),
+      nextBtn: document.getElementById('nextBtn'),
+      resultCard: document.getElementById('resultCard'),
+      resultIdBadge: document.getElementById('resultIdBadge'),
+      resFamiliarityMean: document.getElementById('resFamiliarityMean'),
+      resFamiliarityBar: document.getElementById('resFamiliarityBar'),
+      resWillingnessMean: document.getElementById('resWillingnessMean'),
+      resWillingnessBar: document.getElementById('resWillingnessBar'),
+      retakeBtn: document.getElementById('retakeBtn'),
+      quickCsvBtn: document.getElementById('quickCsvBtn'),
+      goStatsBtn: document.getElementById('goStatsBtn'),
+      backToSurveyBtn: document.getElementById('backToSurveyBtn'),
+      exportCsvBtn: document.getElementById('exportCsvBtn'),
+      exportJsonBtn: document.getElementById('exportJsonBtn'),
+      seedDemoBtn: document.getElementById('seedDemoBtn'),
+      clearAllBtn: document.getElementById('clearAllBtn'),
+      statsSummaryGrid: document.getElementById('statsSummaryGrid'),
+      statsBarsContainer: document.getElementById('statsBarsContainer'),
+      statsTableBody: document.getElementById('statsTableBody'),
+    };
+
+    let toastTimer = null;
+
+    function showToast(msg) {
+      els.toastMessage.textContent = msg;
+      els.toastBanner.classList.remove('pointer-events-none', 'translate-y-6', 'opacity-0');
+      els.toastBanner.classList.add('translate-y-0', 'opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        els.toastBanner.classList.add('pointer-events-none', 'translate-y-6', 'opacity-0');
+        els.toastBanner.classList.remove('translate-y-0', 'opacity-100');
+      }, 2600);
+    }
+
+    function getSubmissions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.SUBMISSIONS);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveSubmissions(list) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.SUBMISSIONS, JSON.stringify(list));
+      } catch {
+        showToast('本機儲存空間受限，建議先匯出資料。');
+      }
+    }
+
+    function saveDraft() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEYS.DRAFT,
+          JSON.stringify({
+            currentIndex: state.currentIndex,
+            answers: state.answers,
+          })
+        );
+      } catch {
+        // 忽略
+      }
+    }
+
+    function clearDraft() {
+      try {
+        localStorage.removeItem(STORAGE_KEYS.DRAFT);
+      } catch {
+        // 忽略
+      }
+    }
+
+    function loadDraft() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.DRAFT);
+        if (!raw) return;
+        const draft = JSON.parse(raw);
+        if (draft && typeof draft === 'object') {
+          state.currentIndex = Number.isInteger(draft.currentIndex)
+            ? Math.min(Math.max(draft.currentIndex, 0), QUESTIONS.length - 1)
+            : 0;
+          state.answers = draft.answers && typeof draft.answers === 'object' ? draft.answers : {};
+          const count = Object.keys(state.answers).length;
+          if (count > 0) {
+            els.draftBadge.textContent = `已載入暫存進度（${count}/15 題）`;
+            els.draftBadge.classList.remove('hidden');
+          }
+        }
+      } catch {
+        // 忽略
+      }
+    }
+
+    function updateProgress() {
+      let pct = 0;
+      if (state.phase === 'question') {
+        pct = Math.round((Object.keys(state.answers).length / QUESTIONS.length) * 100);
+      } else if (state.phase === 'result') {
+        pct = 100;
+      }
+      els.progressBarFill.style.width = `${pct}%`;
+    }
+
+    function setPhase(nextPhase) {
+      state.phase = nextPhase;
+      els.introCard.classList.toggle('hidden', nextPhase !== 'intro');
+      els.questionCard.classList.toggle('hidden', nextPhase !== 'question');
+      els.resultCard.classList.toggle('hidden', nextPhase !== 'result');
+      updateProgress();
+    }
+
+    // 平滑過渡切換至指定題目
+    function transitionToQuestion(targetIndex) {
+      if (state.isTransitioning) return;
+      state.isTransitioning = true;
+
+      els.questionCard.classList.remove('anim-enter');
+      els.questionCard.classList.add('anim-leave');
+
+      setTimeout(() => {
+        state.currentIndex = targetIndex;
+        saveDraft();
+        renderQuestion();
+        els.questionCard.classList.remove('anim-leave');
+        void els.questionCard.offsetWidth;
+        els.questionCard.classList.add('anim-enter');
+        state.isTransitioning = false;
+      }, 210);
+    }
+
+    // 渲染目前題目
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      const selectedVal = state.answers[q.id];
+
+      els.sectionTag.textContent = q.sectionTag;
+      els.qCounterBadge.textContent = `第 ${state.currentIndex + 1} / ${QUESTIONS.length} 題`;
+
+      if (q.sectionDesc) {
+        els.sectionDesc.textContent = q.sectionDesc;
+        els.sectionDesc.classList.remove('hidden');
+      } else {
+        els.sectionDesc.classList.add('hidden');
+      }
+
+      els.questionTitle.textContent = q.text;
+      els.optionsContainer.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const isSelected = selectedVal === opt.value;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', String(isSelected));
+        btn.className = [
+          'flex w-full items-center gap-3.5 rounded-2xl border p-3.5 text-left transition-all duration-200 sm:p-4',
+          isSelected
+            ? 'border-academic-primary bg-academic-primaryLight/75 text-academic-text shadow-sm'
+            : 'border-academic-border bg-white text-slate-700 hover:border-academic-primary/45 hover:bg-academic-bg',
+        ].join(' ');
+
+        btn.innerHTML = `
+          <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold transition ${
+            isSelected
+              ? 'bg-academic-primary text-white'
+              : 'bg-academic-soft text-academic-muted'
+          }">
+            ${idx + 1}
+          </span>
+          <span class="text-sm font-medium leading-snug sm:text-base">${opt.label}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          if (state.isTransitioning) return;
+          state.answers[q.id] = opt.value;
+          saveDraft();
+          updateProgress();
+
+          // 立即高亮回饋後，自動平滑過渡到下一題
+          renderQuestion();
+          const chosenBtn = els.optionsContainer.children[idx];
+          if (chosenBtn) chosenBtn.classList.add('option-selected-pulse');
+
+          setTimeout(() => {
+            if (state.currentIndex < QUESTIONS.length - 1) {
+              transitionToQuestion(state.currentIndex + 1);
+            } else {
+              submitSurvey();
+            }
+          }, 280);
+        });
+
+        els.optionsContainer.appendChild(btn);
+      });
+
+      els.prevBtn.disabled = state.currentIndex === 0;
+      els.nextBtn.textContent = state.currentIndex === QUESTIONS.length - 1 ? '提交問卷 ✓' : '下一題 →';
+      els.nextBtn.disabled = !selectedVal;
+    }
+
+    // 計算第 3~5 題熟悉度平均與第 6~15 題求助意願平均
+    function computeMeans(answers) {
+      const avg = (ids) => {
+        const vals = ids.map((id) => Number(answers[id])).filter((v) => v >= 1 && v <= 5);
+        if (!vals.length) return 0;
+        return Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2));
+      };
+
+      const familiarityMean = avg(['Q3', 'Q4', 'Q5']);
+      const willingnessMean = avg(['Q6', 'Q7', 'Q8', 'Q9', 'Q10', 'Q11', 'Q12', 'Q13', 'Q14', 'Q15']);
+      return { familiarityMean, willingnessMean };
+    }
+
+    // 提交問卷並顯示感謝頁
+    function submitSurvey() {
+      const missing = QUESTIONS.filter((q) => !state.answers[q.id]);
+      if (missing.length > 0) {
+        showToast(`尚有 ${missing.length} 題未填寫，請完成後再提交。`);
+        return;
+      }
+
+      const { familiarityMean, willingnessMean } = computeMeans(state.answers);
+      const now = new Date();
+      const submission = {
+        id: `SUBJ-${Math.floor(1000 + Math.random() * 9000)}`,
+        submittedAt: now.toISOString(),
+        submittedLabel: now.toLocaleString('zh-TW', { hour12: false }),
+        answers: { ...state.answers },
+        familiarityMean,
+        willingnessMean,
+      };
+
+      const list = getSubmissions();
+      list.unshift(submission);
+      saveSubmissions(list);
+      clearDraft();
+
+      setPhase('result');
+      els.resultCard.classList.remove('anim-enter');
+      void els.resultCard.offsetWidth;
+      els.resultCard.classList.add('anim-enter');
+
+      els.resultIdBadge.textContent = `樣本編號：${submission.id}`;
+      els.resFamiliarityMean.textContent = familiarityMean.toFixed(2);
+      els.resFamiliarityBar.style.width = `${((familiarityMean - 1) / 4) * 100}%`;
+      els.resWillingnessMean.textContent = willingnessMean.toFixed(2);
+      els.resWillingnessBar.style.width = `${((willingnessMean - 1) / 4) * 100}%`;
+
+      showToast(`已記錄樣本 ${submission.id}，感謝您的參與！`);
+    }
+
+    function switchView(target) {
+      state.view = target;
+      const isStats = target === 'stats';
+      els.surveyView.classList.toggle('hidden', isStats);
+      els.statsView.classList.toggle('hidden', !isStats);
+      els.viewSwitchBtn.textContent = isStats ? '返回問卷畫面' : '統計後台與匯出';
+      if (isStats) renderStats();
+    }
+
+    function renderStats() {
+      const list = getSubmissions();
+      const n = list.length;
+
+      const avgField = (key) => {
+        if (!n) return null;
+        const vals = list.map((s) => s[key]).filter((v) => typeof v === 'number');
+        if (!vals.length) return null;
+        return Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2));
+      };
+
+      const famMean = avgField('familiarityMean');
+      const wilMean = avgField('willingnessMean');
+
+      els.statsSummaryGrid.innerHTML = `
+        <div class="rounded-2xl border border-academic-border bg-academic-bg p-4">
+          <p class="text-xs text-academic-muted">累積樣本數 (N)</p>
+          <p class="mt-1 text-2xl font-bold text-academic-text">${n}</p>
+        </div>
+        <div class="rounded-2xl border border-academic-border bg-academic-bg p-4">
+          <p class="text-xs text-academic-primary">資源熟悉度平均 (Q3–5)</p>
+          <p class="mt-1 text-2xl font-bold text-academic-primary">${famMean !== null ? famMean.toFixed(2) : '--'}</p>
+        </div>
+        <div class="rounded-2xl border border-academic-border bg-academic-bg p-4">
+          <p class="text-xs text-academic-accent">求助意願平均 (Q6–15)</p>
+          <p class="mt-1 text-2xl font-bold text-academic-accent">${wilMean !== null ? wilMean.toFixed(2) : '--'}</p>
+        </div>
+      `;
+
+      const barData = [
+        { label: '心理困擾辨識與求助資源熟悉程度（Q3–Q5）', val: famMean, color: 'bg-academic-primary' },
+        { label: '向心理師求助意願（Q6–Q15）', val: wilMean, color: 'bg-academic-accent' },
+      ];
+
+      els.statsBarsContainer.innerHTML = barData
+        .map((b) => {
+          const pct = b.val !== null ? Math.min(100, Math.max(0, ((b.val - 1) / 4) * 100)) : 0;
+          return `
+            <div>
+              <div class="mb-1 flex items-center justify-between text-xs">
+                <span class="font-medium text-academic-text">${b.label}</span>
+                <span class="font-semibold text-slate-600">${b.val !== null ? `${b.val.toFixed(2)} / 5.00` : '尚無資料'}</span>
+              </div>
+              <div class="h-2.5 w-full overflow-hidden rounded-full bg-academic-border">
+                <div class="h-full ${b.color} transition-all duration-500" style="width: ${pct}%;"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      if (!n) {
+        els.statsTableBody.innerHTML = `
+          <tr>
+            <td colspan="6" class="px-4 py-8 text-center text-xs text-academic-muted">
+              目前尚無作答樣本。您可以填寫一份問卷，或點擊「+ 產生 15 筆模擬測試樣本」進行測試。
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      els.statsTableBody.innerHTML = list
+        .map(
+          (s) => `
+          <tr class="hover:bg-academic-bg">
+            <td class="px-3.5 py-2.5 font-semibold text-academic-text">${s.id}</td>
+            <td class="px-3.5 py-2.5">${s.answers?.Q1 ?? '--'}</td>
+            <td class="px-3.5 py-2.5">${s.answers?.Q2 ?? '--'}</td>
+            <td class="px-3.5 py-2.5 font-semibold text-academic-primary">${s.familiarityMean?.toFixed(2) ?? '--'}</td>
+            <td class="px-3.5 py-2.5 font-semibold text-academic-accent">${s.willingnessMean?.toFixed(2) ?? '--'}</td>
+            <td class="px-3.5 py-2.5 text-academic-muted">${s.submittedLabel || ''}</td>
+          </tr>
+        `
+        )
+        .join('');
+    }
+
+    function exportCsv() {
+      const list = getSubmissions();
+      if (!list.length) {
+        showToast('目前沒有可匯出的樣本資料。');
+        return;
+      }
+
+      const qCols = QUESTIONS.map((q) => q.id);
+      const headers = ['subject_id', 'submitted_at', 'familiarity_mean_Q3_5', 'willingness_mean_Q6_15', ...qCols];
+      const rows = list.map((s) => [
+        s.id,
+        s.submittedAt,
+        s.familiarityMean ?? '',
+        s.willingnessMean ?? '',
+        ...qCols.map((id) => s.answers?.[id] ?? ''),
+      ]);
+
+      const csvContent =
+        '\uFEFF' +
+        [headers, ...rows]
+          .map((row) =>
+            row
+              .map((cell) => {
+                const str = String(cell ?? '');
+                return /[",\n\r]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
+              })
+              .join(',')
+          )
+          .join('\n');
+
+      downloadFile(csvContent, 'mental_health_literacy_survey.csv', 'text/csv;charset=utf-8;');
+      showToast(`已匯出 ${list.length} 筆樣本的 CSV 檔案。`);
+    }
+
+    function exportJson() {
+      const list = getSubmissions();
+      if (!list.length) {
+        showToast('目前沒有可匯出的樣本資料。');
+        return;
+      }
+      const payload = {
+        title: '心理健康素養與求助態度問卷',
+        exported_at: new Date().toISOString(),
+        sample_size: list.length,
+        submissions: list,
+      };
+      downloadFile(
+        JSON.stringify(payload, null, 2),
+        'mental_health_literacy_survey.json',
+        'application/json;charset=utf-8;'
+      );
+      showToast(`已匯出 ${list.length} 筆樣本的 JSON 檔案。`);
+    }
+
+    function downloadFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function seedDemoData(count = 15) {
+      const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+      const existing = getSubmissions();
+      const generated = [];
+
+      for (let i = 0; i < count; i++) {
+        const answers = {
+          Q1: randInt(1, 6),
+          Q2: randInt(1, 6),
+        };
+        const famBase = randInt(2, 4);
+        const wilBase = randInt(2, 4);
+        ['Q3', 'Q4', 'Q5'].forEach((id) => {
+          answers[id] = Math.min(5, Math.max(1, famBase + randInt(-1, 1)));
+        });
+        ['Q6', 'Q7', 'Q8', 'Q9', 'Q10', 'Q11', 'Q12', 'Q13', 'Q14', 'Q15'].forEach((id) => {
+          answers[id] = Math.min(5, Math.max(1, wilBase + randInt(-1, 1)));
+        });
+
+        const { familiarityMean, willingnessMean } = computeMeans(answers);
+        const d = new Date(Date.now() - (count - i) * 1800 * 1000);
+        generated.push({
+          id: `SIM-${String(1000 + existing.length + i + 1)}`,
+          submittedAt: d.toISOString(),
+          submittedLabel: d.toLocaleString('zh-TW', { hour12: false }),
+          answers,
+          familiarityMean,
+          willingnessMean,
+        });
+      }
+
+      const merged = [...generated, ...existing];
+      saveSubmissions(merged);
+      renderStats();
+      showToast(`已產生 ${count} 筆模擬樣本，目前共 ${merged.length} 筆。`);
+    }
+
+    function bindEvents() {
+      els.viewSwitchBtn.addEventListener('click', () => {
+        switchView(state.view === 'survey' ? 'stats' : 'survey');
+      });
+      els.backToSurveyBtn.addEventListener('click', () => switchView('survey'));
+      els.goStatsBtn.addEventListener('click', () => switchView('stats'));
+
+      els.startSurveyBtn.addEventListener('click', () => {
+        setPhase('question');
+        renderQuestion();
+        els.questionCard.classList.remove('anim-enter');
+        void els.questionCard.offsetWidth;
+        els.questionCard.classList.add('anim-enter');
+      });
+
+      els.prevBtn.addEventListener('click', () => {
+        if (state.currentIndex > 0) {
+          transitionToQuestion(state.currentIndex - 1);
+        }
+      });
+
+      els.nextBtn.addEventListener('click', () => {
+        const q = QUESTIONS[state.currentIndex];
+        if (!state.answers[q.id]) {
+          showToast('請先選擇一個選項再繼續。');
+          return;
+        }
+        if (state.currentIndex < QUESTIONS.length - 1) {
+          transitionToQuestion(state.currentIndex + 1);
+        } else {
+          submitSurvey();
+        }
+      });
+
+      els.backHomeBtn.addEventListener('click', () => {
+        saveDraft();
+        setPhase('intro');
+        const count = Object.keys(state.answers).length;
+        if (count > 0) {
+          els.draftBadge.textContent = `已載入暫存進度（${count}/15 題）`;
+          els.draftBadge.classList.remove('hidden');
+        }
+      });
+
+      els.retakeBtn.addEventListener('click', () => {
+        state.currentIndex = 0;
+        state.answers = {};
+        clearDraft();
+        els.draftBadge.classList.add('hidden');
+        setPhase('question');
+        renderQuestion();
+      });
+
+      els.quickCsvBtn.addEventListener('click', exportCsv);
+      els.exportCsvBtn.addEventListener('click', exportCsv);
+      els.exportJsonBtn.addEventListener('click', exportJson);
+      els.seedDemoBtn.addEventListener('click', () => seedDemoData(15));
+
+      let clearArmed = false;
+      let clearTimer = null;
+      els.clearAllBtn.addEventListener('click', () => {
+        if (!clearArmed) {
+          clearArmed = true;
+          els.clearAllBtn.textContent = '再次點擊確認清空';
+          showToast('請再次點擊「再次點擊確認清空」以移除所有樣本。');
+          clearTimer = setTimeout(() => {
+            clearArmed = false;
+            els.clearAllBtn.textContent = '清空所有樣本';
+          }, 3500);
+          return;
+        }
+        clearArmed = false;
+        if (clearTimer) clearTimeout(clearTimer);
+        els.clearAllBtn.textContent = '清空所有樣本';
+        saveSubmissions([]);
+        renderStats();
+        showToast('已清空所有樣本資料。');
+      });
+
+      // 鍵盤快捷鍵（1-6 快速作答，Backspace 返回上一題）
+      document.addEventListener('keydown', (e) => {
+        if (state.view !== 'survey' || state.phase !== 'question' || state.isTransitioning) return;
+        const q = QUESTIONS[state.currentIndex];
+        const num = Number(e.key);
+        if (num >= 1 && num <= q.options.length) {
+          const btn = els.optionsContainer.children[num - 1];
+          if (btn) btn.click();
+        } else if (e.key === 'Backspace' && state.currentIndex > 0) {
+          e.preventDefault();
+          els.prevBtn.click();
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      bindEvents();
+      loadDraft();
+      setPhase('intro');
+    });
+  </script>
+</body>
+</html>
