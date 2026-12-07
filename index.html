@@ -861,7 +861,7 @@
       list.unshift(submission);
       saveSubmissions(list);
       clearDraft();
-
+fetch('https://script.google.com/macros/s/AKfycbzH2u7TGa4rapETvnXEDJa8X3_OKScCXc3XCI7pKBjEMyatpgWurpSGi5Xllho4nvvr/exec', { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ id: submission.id, submittedAt: submission.submittedAt, familiarityMean, willingnessMean, ...state.answers }) }).catch((err) => console.error('試算表寫入失敗:', err));
       setPhase('result');
       els.resultCard.classList.remove('anim-enter');
       void els.resultCard.offsetWidth;
