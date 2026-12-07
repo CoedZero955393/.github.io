@@ -1160,7 +1160,7 @@
       });
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener('DOMContentLoaded', () => {['viewSwitchBtn', 'quickCsvBtn', 'goStatsBtn', 'statsView'].forEach(id => { const el = document.getElementById(id); if (el) el.remove(); });
       bindEvents();
       loadDraft();
       setPhase('intro');
